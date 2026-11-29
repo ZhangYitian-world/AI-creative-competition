@@ -7,7 +7,7 @@ export const SCENARIOS = Object.freeze({
 
 export const STRATEGIES = ['RR-Local', 'Least-Loaded', 'Cost-First', 'SuCompute'];
 export const STRATEGY_NAMES = {
-  'RR-Local': '就近轮询', 'Least-Loaded': '最低负载', 'Cost-First': '成本优先', SuCompute: '苏算绿枢',
+  'RR-Local': '就近轮询', 'Least-Loaded': '最低负载', 'Cost-First': '成本优先', SuCompute: 'SuCompute',
 };
 
 export const METRICS = [
@@ -34,14 +34,14 @@ export const ACCOUNTING_NOTE = '电费来自调度后端 weather() 的演示分�
 
 const formats = new Map();
 export function decimal(value, digits = 1) {
-  if (value == null || !Number.isFinite(value)) return '—';
+  if (value == null || !Number.isFinite(value)) return '--';
   if (!formats.has(digits)) formats.set(digits, new Intl.NumberFormat('zh-CN', { maximumFractionDigits: digits, minimumFractionDigits: digits }));
   return formats.get(digits).format(value);
 }
 
 export function metricValue(metrics, metric) {
   const value = metrics?.[metric.key];
-  return value == null ? '—' : decimal(value * metric.scale, metric.digits);
+  return value == null ? '--' : decimal(value * metric.scale, metric.digits);
 }
 
 export function hourLabel(hour) {
@@ -210,7 +210,7 @@ export function comparisonCsv(runs, scenario, mode, seed, day) {
 
 export function comparisonMarkdown(runs, scenario, mode, seed, weights) {
   const lines = [
-    '# 苏算绿枢策略对比', '',
+    '# SuCompute 策略对比', '',
     `场景 ${SCENARIOS[scenario]} · 种子 ${seed} · 仿真 ${runs.SuCompute.hourly.length} 小时`,
     mode === 'live' ? '来源：本机仿真接口即时运行。' : '来源：SuCompute v2 固定仿真回放。', '',
   ];
